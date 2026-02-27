@@ -6,6 +6,8 @@ namespace GeometricShapes.Views
 {
     public partial class MainWindow : Window
     {
+        private IFigureFactory currentFactory;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -18,34 +20,24 @@ namespace GeometricShapes.Views
             if (colorComboBox.SelectedItem is not ComboBoxItem selectedItem)
                 return;
 
-            CircleCreator circleCreator;
-            SquareCreator squareCreator;
-            TriangleCreator triangleCreator;
-
             switch (selectedItem.Content.ToString())
             {
                 case "Красный":
-                    circleCreator = new RedCircleCreator();
-                    squareCreator = new RedSquareCreator();
-                    triangleCreator = new RedTriangleCreator();
+                    currentFactory = new RedFactory();
                     break;
                 case "Синий":
-                    circleCreator = new BlueCircleCreator();
-                    squareCreator = new BlueSquareCreator();
-                    triangleCreator = new BlueTriangleCreator();
+                    currentFactory = new BlueFactory();
                     break;
                 case "Зелёный":
-                    circleCreator = new GreenCircleCreator();
-                    squareCreator = new GreenSquareCreator();
-                    triangleCreator = new GreenTriangleCreator();
+                    currentFactory = new GreenFactory();
                     break;
                 default:
                     return;
             }
 
-            figuresPanel.Children.Add(circleCreator.CreateCircle().CreateUIElement());
-            figuresPanel.Children.Add(squareCreator.CreateSquare().CreateUIElement());
-            figuresPanel.Children.Add(triangleCreator.CreateTriangle().CreateUIElement());
+            figuresPanel.Children.Add(currentFactory.CreateCircle().CreateUIElement());
+            figuresPanel.Children.Add(currentFactory.CreateSquare().CreateUIElement());
+            figuresPanel.Children.Add(currentFactory.CreateTriangle().CreateUIElement());
         }
     }
 }
